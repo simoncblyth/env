@@ -925,6 +925,13 @@ Geant4 + Opticks + NVIDIA OptiX : Hybrid Workflow
          THIS DOCUMENTS THE COMMANDS USED TO GET THESE NUMBERS
 
 
+   7112/215.560 = 32.99
+   6904/170.226 = 40.55   <<<<
+   7112/30.400  = 233.94
+   6904/23.835  = 289.65  <<<<
+
+
+
 .. class:: normal
 
     * :r:`huge hit collection speedup [eg: 146 -> 0.4 seconds] from GPU merging`

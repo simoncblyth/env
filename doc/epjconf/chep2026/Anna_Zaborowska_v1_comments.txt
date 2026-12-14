@@ -1,0 +1,60 @@
+Dear Reviewer, 
+
+Thank you for carefully reading the paper and pointing out
+inconsistencies and suggestions for improvement.
+
+
+> Thank you for your contribution. Can you please check the comments from the
+> reviewer, and upload both the new version, and again the publication rights
+> form?
+> 
+> I read the manuscript with great interest. I recommend publication after very
+> minor revision. The paper describes a novel way of merging hits on the GPU,
+> moving work previously on the CPU to GPU speed up the processing time by
+> approximately seven in the case of JUNO double-muon event producing 150 million
+> photons.
+> 
+> I would like to ask the authors to reconcile Table 2’s reported lite-mode
+> speedups of 31× and 221× with the stated CPU baseline of 6,904 seconds, which
+> gives 40.6× and 290×.
+
+Thank you for the careful checking. The inconsistency you found was due to an omitted update.
+The updated table corrects this.
+
+> The caption should also identify the CPU model.
+
+Added to caption : "Intel Xeon Gold 5118, 2.3GHz CPU"
+
+> Additionally do the timings exclude initialization?
+
+Added to caption : "Initialization time is excluded"
+
+
+> Furthermore could the authors describe what is a “single-pass”?
+> Some additional details -- e.g. selection, sorting, and reduction stages, including how their
+> temporary memory limits launch capacity -- would be useful to see.
+
+I have reworked this section, replacing the vague "single-pass" with a more
+explicit description and giving some more details as requested. 
+
+
+
+> Could the authors describe whether they did validation on the hit counts and
+> earliest arrival times for every PMT between the old and the new version?
+> Does the 16-byte record retain full precision?
+
+
+I added a sentence:
+
+    Validations comparing \texttt{sphoton} and \texttt{sphotonlite} results confirm exact agreement
+    in hit counts and earliest arrival times as both struct use 32-bit \texttt{float} arrival times.
+
+
+> (In the outlook I believe that the Simphony liquid argon benchmark used 14.7
+> kt, not 1.4 kt.)
+
+
+Corrected. Thanks again for your careful checking.
+
+
+

@@ -62,6 +62,43 @@ Comments/suggestions are very welcome.
 Simon
 
 
+
+CHEP 2026 Comments
+-------------------
+
+Thank you for your contribution. Can you please check the comments from the
+reviewer, and upload both the new version, and again the publication rights
+form?
+
+I read the manuscript with great interest. I recommend publication after very
+minor revision. The paper describes a novel way of merging hits on the GPU,
+moving work previously on the CPU to GPU speed up the processing time by
+approximately seven in the case of JUNO double-muon event producing 150 million
+photons.
+
+I would like to ask the authors to reconcile Table 2’s reported lite-mode
+speedups of 31× and 221× with the stated CPU baseline of 6,904 seconds, which
+gives 40.6× and 290×. The caption should also identify the CPU model.
+Additionally do the timings exclude initialization?
+
+Furthermore could the authors describe what is a “single-pass”? Some additional
+details -- e.g. selection, sorting, and reduction stages, including how their
+temporary memory limits launch capacity -- would be useful to see.
+
+Could the authors describe whether they did validation on the hit counts and
+earliest arrival times for every PMT between the old and the new version? Does
+the 16-bye record retain full precision?
+
+(In the outlook I believe that the Simphony liquid argon benchmark used 14.7
+kt, not 1.4 kt.) You may apply the modifications to your paper and submit the
+modified version (together with any additional files) for review.
+
+In order to do that please proceed to your paper page:
+
+https://indico.cern.ch/event/1471803/papers/6967960/
+
+
+
 ORCHID
 -------
 

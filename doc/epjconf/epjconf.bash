@@ -364,8 +364,8 @@ epjconf-open(){ open $(epjconf-opdf) ; }
 epjconf-vers-prior(){ echo v2 ; }
 
 #epjconf-vers(){ echo v0 ; }
-epjconf-vers(){  echo v1 ; }
-#epjconf-vers(){ echo v2 ; }
+#epjconf-vers(){  echo v1 ; }
+epjconf-vers(){ echo v2 ; }
 
 #epjconf-confname(){ echo chep2018 ; }
 #epjconf-confname(){ echo chep2019 ; }
