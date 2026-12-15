@@ -329,18 +329,17 @@ VRAM usage, cut memory transfer overheads, and avoid post-processing from hiding
 \label{sec:hitmerge}
 %
 Hit selection and merging are encapsulated in a single Thrust-based
-templated entry point, \texttt{SPM::merge\_partial\_select}, producing \texttt{hitmerged} or
-\texttt{hitlitemerged} from \texttt{photon} or \texttt{photonlite} on a CUDA
-stream. Nested member functors from the 64-byte \texttt{sphoton} and 16-byte \texttt{sphotonlite} 
-structs specialize the hit selection, key projection, sorting, and reduction.
+templated function, \texttt{SPM::merge\_partial\_select}, producing \texttt{hitmerged} or
+\texttt{hitlitemerged} from \texttt{photon} or \texttt{photonlite}. Nested member functors from the 64-byte \texttt{sphoton}
+and 16-byte \texttt{sphotonlite} structs specialize the hit selection, key projection, sorting, and reduction.
 The key functors provide 64-bit integers that combine the PMT identifier and time bucket index. 
 
 The function runs a multi-stage GPU pipeline: with selection via
 \texttt{count\_if} and \texttt{copy\_if}, key-value sorting via \texttt{sort\_by\_key},
 and merging equal adjacent keys via \texttt{reduce\_by\_key}. Intermediate temporary device memory,
-such as for the keys, is allocated and freed asynchronously on the stream.
-As these transient memory requirements and Thrust internals scale with selected hit counts
-they contribute to limiting the maximum batch size required to stay within available VRAM.
+such as for the keys, is allocated and freed asynchronously on the CUDA stream.
+As these transient memory requirements and Thrust internals scale with selected hit counts,
+they contribute to restricting the maximum photon launch size allowed by available VRAM.
 Launch batch sizes were reduced heuristically to accommodate these memory constraints.
 
 For events where available VRAM allows simulating all photons in a single launch, a single execution
@@ -348,8 +347,11 @@ yields the configured hit array. For larger events requiring multi-launch execut
 partial hit arrays are merged after each launch batch, concatenated on the CPU, and re-uploaded to the GPU for a final, 
 unfiltered merge pass.
 
-Validations comparing \texttt{sphoton} and \texttt{sphotonlite} results confirm exact agreement
-in hit counts and earliest arrival times as both struct use 32-bit \texttt{float} arrival times.
+The Thrust based implementation was validated by comparison with NumPy python and std::vector based CPU equivalents,
+achieving an exact match. During development using a fabricated merged result array that was CPU un-merged to
+provide a test photon array allowed validating the algorithm against a known expectation.
+Comparisons of \texttt{sphoton} and \texttt{sphotonlite} results confirmed exact agreement
+in hit counts and earliest arrival times as the crucial arrival time is retained in full 32-bit float precision by both struct. 
 %
 % htbp
 \begin{table}[H]
@@ -545,7 +547,8 @@ S. Parker et al., ACM Trans. Graph.: Conf. Series {\bf 29}, 66 (2010)\\
 \hspace*{0.0em}OptiX API, \texttt{https://raytracing-docs.nvidia.com/optix8/index.html}
 %9
 \bibitem{rtx}
-NVIDIA RTX\texttrademark\, Platform,\\ \texttt{https://developer.nvidia.com/rtx}
+NVIDIA RTX\texttrademark\, Platform,
+\texttt{https://developer.nvidia.com/rtx}
 %10
 \bibitem{g4}
 S. Agostinelli et al., Nucl. Instrum. Methods. Phys. Res. A {\bf 506}, 250 (2003)\\
@@ -592,7 +595,7 @@ Eur. Phys. J. C 86, 934 (2026),\\
 %
 %
 \bibitem{thrust}
-CUDA Thrust library of parallel algorithms,\\
+CUDA Thrust library of parallel algorithms,
 \texttt{https://developer.nvidia.com/thrust}
 %
 %
